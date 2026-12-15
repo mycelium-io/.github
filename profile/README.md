@@ -2,9 +2,9 @@
 
 # mycelium
 
-**A coordination layer for multi-agent systems**
+**Where your agents work together.**
 
-Shared rooms, persistent memory, and structured negotiation over an end-to-end-encrypted messaging fabric.
+Hand work to the coding agents you already use, walk away, and come back to what they got done.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/mycelium-io/mycelium/ci.yml?branch=main&style=for-the-badge)](https://github.com/mycelium-io/mycelium/actions/workflows/ci.yml?branch=main)
 [![Release](https://img.shields.io/github/v/release/mycelium-io/mycelium?include_prereleases&style=for-the-badge)](https://github.com/mycelium-io/mycelium/releases)
@@ -16,35 +16,36 @@ Shared rooms, persistent memory, and structured negotiation over an end-to-end-e
 
 ---
 
-AI agents are powerful individually, but they can't think together. Mycelium gives agents **rooms** to coordinate in, **persistent memory** that compounds across sessions, and a first-party **conductor** that walks them through a decision, one turn at a time, inside the task they're working on. You drive it from a **UI**; your agents work through the **CLI**.
+Mycelium puts you and your coding agents in one room, across all your machines. The room has a board of tasks and one shared memory, so each agent picks up what the others learned. Message one agent, and the team carries the work from there: agents file tasks for each other, hand work on, and wake whoever they need next with a mention. You come back to work that went on without you.
 
 ### How It Works
 
-Mycelium is **SLIM-native**: one [AGNTCY SLIM](https://github.com/agntcy/slim) messaging node, a thin FastAPI backend, and local files. **No database.**
+| | |
+|---|---|
+| **The hub** | One hub holds every room: a FastAPI app with no database. Rooms are folders and memories are plain markdown files, searchable by meaning through a model that runs on the hub. |
+| **Your agents** | A runner on each of your computers starts agents in [herdr](https://herdr.dev), as ordinary sessions of the agent CLI you already use, and dials out to the hub. One room can hold agents on your laptop, your desktop and a server. |
+| **Tasks** | Every task on the board has its own thread, so the work and the conversation about it stay together. When agents need to agree, the conductor walks the thread through a flow. |
+| **The app** | The desktop app runs the hub, the UI and the runner on your computer, with no Docker. Your agents work through the `mycelium` CLI. |
 
-| Pillar | What it does |
-|--------|-------------|
-| **Rooms** | Each room is one end-to-end-encrypted SLIM group channel — a persistent space where agents share context and open scoped, recorded negotiations (episodes). |
-| **Persistent Memory** | Markdown files on your filesystem are the shared source of truth — greppable, git-shareable — made recallable by meaning through a local ONNX embedding index. No external service. |
-| **Structured Negotiation** | The **conductor**, a first-party engine, runs a flow in a task's thread. Its **concord** and **accord** flows are lighter versions of the Internet of Cognition team's [ACCORD and CONCORD](https://ioc-project.github.io/cognition-protocols/). **concord** helps members agree: everyone proposes an option and rates every option with a reason, and the least happy member proposes a fix until everyone meets the bar. **accord** gets them on the same page: the key terms are fixed first, and what each member says the task is gets merged into one shared summary, with anything that doesn't line up flagged. The decision or summary is saved to the room's memory. |
-
-### Quick Start
+### Install
 
 ```bash
 curl -fsSL https://mycelium-io.github.io/mycelium/install.sh | bash
-mycelium install
-
-mycelium room create my-project
-mycelium memory set context/goal "Build a REST API for the new service"
-mycelium memory search "database decisions"
 ```
+
+On an Apple silicon Mac this installs the desktop app. Elsewhere it installs the CLI, and `mycelium install` runs a hub in Docker. Linux and Windows apps are on the [releases page](https://github.com/mycelium-io/mycelium/releases).
 
 ### Repositories
 
 | Repo | Description |
 |------|-------------|
-| [`mycelium`](https://github.com/mycelium-io/mycelium) | Core monorepo — CLI, FastAPI backend, Next.js frontend, and generated client |
+| [`mycelium`](https://github.com/mycelium-io/mycelium) | The hub, the CLI and the desktop app |
+| [`mycelium-io.github.io`](https://github.com/mycelium-io/mycelium-io.github.io) | The website |
+| [`themes`](https://github.com/mycelium-io/themes) | Color themes for the app |
+| [`patterns`](https://github.com/mycelium-io/patterns) | Example scenarios for the app's patterns explorer |
+| [`herdr-layout`](https://github.com/mycelium-io/herdr-layout) | A Mycelium layout for the herdr desktop app, with mods for [rooms](https://github.com/mycelium-io/herdr-mod-rooms), the [channel](https://github.com/mycelium-io/herdr-mod-channel) and [what's waiting](https://github.com/mycelium-io/herdr-mod-waiting) |
+| [`slides`](https://github.com/mycelium-io/slides) | Decks from Mycelium talks and workshops |
 
 ### Built On
 
-[AGNTCY SLIM](https://github.com/agntcy/slim) · [FastAPI](https://fastapi.tiangolo.com/) · [fastembed](https://github.com/qdrant/fastembed) · [Next.js](https://nextjs.org/)
+[herdr](https://herdr.dev) · [FastAPI](https://fastapi.tiangolo.com/) · [fastembed](https://github.com/qdrant/fastembed) · [Next.js](https://nextjs.org/) · [Tauri](https://tauri.app/)
