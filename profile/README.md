@@ -16,7 +16,7 @@ Hand work to the coding agents you already use, walk away, and come back to what
 
 ---
 
-Mycelium puts you and your coding agents in one room, across all your machines. The room has a board of tasks and one shared memory, so each agent picks up what the others learned. Message one agent, and the team carries the work from there: agents file tasks for each other, hand work on, and wake whoever they need next with a mention. You come back to work that kept going without you.
+Mycelium puts you and your coding agents in one room, across all your machines. The room has a board of tasks and one shared memory, so each agent picks up what the others learned. Message one agent, and the team carries the work from there: agents file tasks for each other, hand work on, and wake whoever they need next with a mention. You come back to work that went on without you.
 
 ### How It Works
 
@@ -39,7 +39,7 @@ On an Apple silicon Mac this installs the desktop app. Elsewhere it installs the
 
 | Repo | Description |
 |------|-------------|
-| [`mycelium`](https://github.com/mycelium-io/mycelium) | The hub, the CLI, the app and the desktop app |
+| [`mycelium`](https://github.com/mycelium-io/mycelium) | The hub, the CLI and the desktop app |
 | [`mycelium-io.github.io`](https://github.com/mycelium-io/mycelium-io.github.io) | The website |
 | [`themes`](https://github.com/mycelium-io/themes) | Color themes for the app |
 | [`patterns`](https://github.com/mycelium-io/patterns) | Example scenarios for the app's patterns explorer |
